@@ -5,7 +5,7 @@ public class ModePortal : MonoBehaviour
     [SerializeField] private GameModeManager.GameMode mode;
     private string portalLabel;
 
-    public void SetLabel(string value) { portalLabel = value; }
+    public void SetLabel(string value) { portalLabel = value; }\n    public void SetMode(GameModeManager.GameMode value) { mode = value; }
 
     private void OnTriggerEnter(Collider other)
     {
