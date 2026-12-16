@@ -14,6 +14,14 @@ public class MonsterSpawner : MonoBehaviour
         SpawnMonsters();
     }
 
+    private void Update()
+    {
+        // The player rig may be created after this spawner. Keep looking until it exists.
+        if (target != null) return;
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null) SetTarget(player.transform);
+    }
+
     public void SetTarget(Transform newTarget)
     {
         target = newTarget;
