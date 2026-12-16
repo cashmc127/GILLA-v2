@@ -12,6 +12,9 @@
 - The event beacon appears before launch and shows the countdown.
 - The event ends after two hours.
 
+## Official Discord invite
+https://discord.gg/uNccSUsJQ
+
 ## Discord server layout
 Create a Discord server named **GILLA v2 | Official** with these channels:
 
