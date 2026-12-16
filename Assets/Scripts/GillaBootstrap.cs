@@ -14,6 +14,7 @@ public static class GillaBootstrap
         systems.AddComponent<GameModeManager>();
         systems.AddComponent<ModeBootstrap>();
         systems.AddComponent<NetworkSessionController>();
+        systems.AddComponent<GillaLiveEvent>();
 
         if (Camera.main == null)
         {
