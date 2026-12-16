@@ -1,21 +1,41 @@
-
 name: Build GILLA Quest APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - "Assets/**"
+      - "Packages/**"
+      - "ProjectSettings/**"
+      - ".github/workflows/build.yml"
 
 jobs:
-  build:
+  build-android:
+    name: Build Android APK
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check project
-        run: |
-          if [ ! -f "ProjectSettings/ProjectVersion.txt" ]; then
-            echo "Unity project not found!"
-            exit 1
-          fi
-          echo "Unity project found"
+      - name: Build with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          unityVersion: 6000.0.0f1
+          buildsPath: build
+          buildName: GILLA-v2
+          androidExportType: androidPackage
+          allowDirtyBuild: true
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GILLA-v2-Android
+          path: build/Android/**/*.apk
+          if-no-files-found: error
+          retention-days: 14
