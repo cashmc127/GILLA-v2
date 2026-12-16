@@ -3,14 +3,14 @@ using UnityEngine;
 public class ModeBootstrap : MonoBehaviour
 {
     private GameModeManager modes;
-    private MonsterSpawner monsterSpawner;
+    private MonsterSpawner monsterSpawner;\n    private ModeObjectiveController objectives;
 
     private void Start()
     {
         modes = FindFirstObjectByType<GameModeManager>();
         if (modes == null) return;
 
-        modes.ModeChanged += ApplyMode;
+        objectives = gameObject.AddComponent<ModeObjectiveController>();\n        modes.ModeChanged += ApplyMode;
         ApplyMode(modes.CurrentMode);
     }
 
