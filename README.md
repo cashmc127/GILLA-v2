@@ -2,6 +2,9 @@
 
 GILLA is a gorilla-style VR multiplayer game prototype for Meta Quest.
 
+## Official community
+Join the GILLA Discord: https://discord.gg/uNccSUsJQ
+
 ## Current prototype systems
 - Abandoned waterpark world generated at runtime
 - Four modes: Don't Splash, Monster Hunt, Sandbox, and Deep Mines
