@@ -45,10 +45,10 @@ public class WaterparkWorldBuilder : MonoBehaviour
         MakeCube("Mine Roof", new Vector3(0, 4.5f, -39), new Vector3(12, 1, 20), wallMaterial);
 
         // Mode markers
-        MakeMarker("DONT SPLASH", new Vector3(-32, 1, 28), new Color(0.1f, 0.7f, 1f));
-        MakeMarker("MONSTER HUNT", new Vector3(32, 1, 28), new Color(0.8f, 0.1f, 0.1f));
-        MakeMarker("SANDBOX", new Vector3(32, 1, -25), new Color(0.2f, 0.9f, 0.3f));
-        MakeMarker("DEEP MINES", new Vector3(0, 1, -28), new Color(0.5f, 0.4f, 0.3f));
+        MakeMarker("DONT SPLASH", new Vector3(-32, 1, 28), new Color(0.1f, 0.7f, 1f), GameModeManager.GameMode.DontSplash);
+        MakeMarker("MONSTER HUNT", new Vector3(32, 1, 28), new Color(0.8f, 0.1f, 0.1f), GameModeManager.GameMode.MonsterHunt);
+        MakeMarker("SANDBOX", new Vector3(32, 1, -25), new Color(0.2f, 0.9f, 0.3f), GameModeManager.GameMode.Sandbox);
+        MakeMarker("DEEP MINES", new Vector3(0, 1, -28), new Color(0.5f, 0.4f, 0.3f), GameModeManager.GameMode.DeepMines);
     }
 
     private GameObject MakeCube(string objectName, Vector3 position, Vector3 scale, Material material, bool trigger = false)
@@ -74,7 +74,7 @@ public class WaterparkWorldBuilder : MonoBehaviour
         ramp.transform.rotation = Quaternion.Euler(angle, 0, 0);
     }
 
-    private void MakeMarker(string label, Vector3 position, Color color)
+    private void MakeMarker(string label, Vector3 position, Color color, GameModeManager.GameMode mode)
     {
         var marker = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         marker.name = label + " Mode Marker";
@@ -84,6 +84,6 @@ public class WaterparkWorldBuilder : MonoBehaviour
         marker.GetComponent<Renderer>().material.color = color;
         marker.GetComponent<Collider>().isTrigger = true;
         var portal = marker.AddComponent<ModePortal>();
-        portal.SetLabel(label);
+        portal.SetLabel(label);\n        portal.SetMode(mode);
     }
 }
