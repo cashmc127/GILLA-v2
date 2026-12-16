@@ -3,31 +3,41 @@ using UnityEngine;
 public class ModeBootstrap : MonoBehaviour
 {
     private GameModeManager modes;
+    private MonsterSpawner monsterSpawner;
 
     private void Start()
     {
         modes = FindFirstObjectByType<GameModeManager>();
+        if (modes == null) return;
+
+        modes.ModeChanged += ApplyMode;
+        ApplyMode(modes.CurrentMode);
     }
 
-    public void LaunchMonsterHunt()
+    private void OnDestroy()
     {
-        if (modes != null) modes.MonsterHunt();
-        if (FindFirstObjectByType<MonsterSpawner>() == null)
-            new GameObject("Monster Spawner").AddComponent<MonsterSpawner>();
+        if (modes != null) modes.ModeChanged -= ApplyMode;
     }
 
-    public void LaunchDontSplash()
+    private void ApplyMode(GameModeManager.GameMode mode)
     {
-        if (modes != null) modes.DontSplash();
+        if (mode == GameModeManager.GameMode.MonsterHunt)
+        {
+            if (monsterSpawner == null)
+                monsterSpawner = new GameObject("GILLA Monster Hunt Spawner").AddComponent<MonsterSpawner>();
+            monsterSpawner.enabled = true;
+        }
+        else if (monsterSpawner != null)
+        {
+            monsterSpawner.ClearMonsters();
+            monsterSpawner.enabled = false;
+        }
+
+        Debug.Log("GILLA gameplay mode active: " + mode);
     }
 
-    public void LaunchSandbox()
-    {
-        if (modes != null) modes.Sandbox();
-    }
-
-    public void LaunchDeepMines()
-    {
-        if (modes != null) modes.DeepMines();
-    }
+    public void LaunchMonsterHunt() => modes?.SetMode(GameModeManager.GameMode.MonsterHunt);
+    public void LaunchDontSplash() => modes?.SetMode(GameModeManager.GameMode.DontSplash);
+    public void LaunchSandbox() => modes?.SetMode(GameModeManager.GameMode.Sandbox);
+    public void LaunchDeepMines() => modes?.SetMode(GameModeManager.GameMode.DeepMines);
 }
