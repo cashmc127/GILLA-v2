@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GILLA V2 | Waterpark</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#07151b;color:#eafcff;font-family:Arial,sans-serif;overflow:hidden}
+#game{display:block;width:100vw;height:100vh;background:#0b2932;cursor:crosshair}
+.hud{position:fixed;inset:16px 16px auto;display:flex;justify-content:space-between;gap:12px;pointer-events:none;flex-wrap:wrap}
+.panel{background:#07151be8;border:1px solid #3a7580;border-radius:14px;padding:12px 16px;box-shadow:0 8px 30px #0006}
+.brand{font-weight:900;letter-spacing:2px;color:#75f0e4}.small{font-size:12px;color:#a9cbd0;margin-top:4px}
+.modes{position:fixed;left:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap}
+button{pointer-events:auto;background:#143842;color:#eaffff;border:1px solid #4c8790;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}
+button.active,button:hover{background:#1b7c83;border-color:#8cfff2}
+.help{position:fixed;right:16px;bottom:16px;max-width:260px;font-size:12px;line-height:1.5}
+#toast{position:fixed;top:90px;left:50%;transform:translateX(-50%);background:#07151bee;padding:10px 16px;border-radius:20px;border:1px solid #4c8790;opacity:0;transition:opacity .2s;pointer-events:none}
+@media(max-width:650px){.help{display:none}.modes{right:12px;bottom:12px}.modes button{padding:9px;font-size:11px}.hud{inset:10px}.panel{padding:9px 12px}}
+</style></head>
+<body>
+<canvas id="game"></canvas>
+<div class="hud"><div class="panel"><div class="brand">GILLA V2</div><div class="small">ABANDONED WATERPARK · BROWSER TEST</div></div><div class="panel"><div id="modeName">SANDBOX</div><div class="small" id="stats">Explore the park</div></div></div>
+<div class="modes"><button data-mode="sandbox" class="active">Sandbox</button><button data-mode="dont">Don't Splash</button><button data-mode="hunt">Monster Hunt</button><button data-mode="mines">Deep Mines</button></div>
+<div class="panel help">WASD move · Shift run · Mouse/touch aim<br>Collect glowing items. In Monster Hunt, run from the creature.</div><div id="toast"></div>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),modeName=document.getElementById('modeName'),stats=document.getElementById('stats'),toastEl=document.getElementById('toast');
+let w=0,h=0,keys={},mouse={x:0,y:0},mode='sandbox',last=0,toastTimer=0,score=0,elapsed=0;
+const world={width:1800,height:1200};
+const player={x:900,y:600,r:15,speed:230,angle:0};
+let monster={x:420,y:360,r:23};
+let items=[];
+const obstacles=[
+{x:170,y:150,w:420,h:170,c:'#174c51',name:'EMPTY POOL'},
+{x:680,y:110,w:400,h:190,c:'#174c51',name:'WAVE POOL'},
+{x:1250,y:170,w:370,h:210,c:'#174c51',name:'SLIDE TOWER'},
+{x:190,y:780,w:420,h:250,c:'#25434a',name:'LOCKER ROOMS'},
+{x:720,y:820,w:390,h:210,c:'#25434a',name:'FOOD COURT'},
+{x:1280,y:790,w:350,h:250,c:'#263c42',name:'MAINTENANCE'}
+];
+function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',resize);resize();
+function say(t){toastEl.textContent=t;toastEl.style.opacity=1;toastTimer=2.2}
+function spawnItems(){items=[];for(let i=0;i<18;i++)items.push({x:100+Math.random()*1600,y:100+Math.random()*1000,r:9,got:false})}
+spawnItems();
+function setMode(m){mode=m;score=0;elapsed=0;spawnItems();monster={x:420,y:360,r:23};document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));modeName.textContent=({sandbox:'SANDBOX',dont:"DON'T SPLASH",hunt:'MONSTER HUNT',mines:'DEEP MINES'})[m];stats.textContent='Explore the park';say(({sandbox:'Free roam. Have fun.',dont:'Avoid the blue puddles and survive.',hunt:'The creature is awake. RUN.',mines:'Collect the glowing crystals.'})[m])}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault()});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+canvas.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+canvas.addEventListener('touchstart',e=>{const t=e.touches[0];mouse.x=t.clientX;mouse.y=t.clientY},{passive:true});
+canvas.addEventListener('touchmove',e=>{const t=e.touches[0];mouse.x=t.clientX;mouse.y=t.clientY},{passive:true});
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function roundRect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function draw(){
+ctx.clearRect(0,0,w,h);const camX=clamp(player.x-w/2,0,world.width-w),camY=clamp(player.y-h/2,0,world.height-h);
+ctx.save();ctx.translate(-camX,-camY);
+ctx.fillStyle='#17383a';ctx.fillRect(0,0,world.width,world.height);
+ctx.strokeStyle='#285457';ctx.lineWidth=2;for(let x=0;x<world.width;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,world.height);ctx.stroke()}for(let y=0;y<world.height;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(world.width,y);ctx.stroke()}
+ctx.fillStyle='#102b32';ctx.fillRect(0,0,world.width,world.height);
+ctx.fillStyle='#19484d';ctx.fillRect(0,0,world.width,world.height);
+for(const o of obstacles){roundRect(o.x,o.y,o.w,o.h,22,o.c);ctx.strokeStyle='#6a9a92';ctx.lineWidth=4;ctx.strokeRect(o.x+5,o.y+5,o.w-10,o.h-10);ctx.fillStyle='#b6d9d3';ctx.font='bold 17px Arial';ctx.fillText(o.name,o.x+18,o.y+30)}
+// water hazard patches
+for(let i=0;i<8;i++){let x=80+i*220,y=500+(i%3)*65;ctx.fillStyle='#167d91';ctx.globalAlpha=.75;ctx.beginPath();ctx.ellipse(x,y,48,25,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}
+for(const it of items){if(it.got)continue;ctx.fillStyle=mode==='mines'?'#9cff55':'#ffd86b';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=18;ctx.beginPath();ctx.arc(it.x,it.y,it.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}
+if(mode==='hunt'){ctx.fillStyle='#a7e83d';ctx.beginPath();ctx.arc(monster.x,monster.y,monster.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#17251b';ctx.beginPath();ctx.arc(monster.x-7,monster.y-4,3,0,7);ctx.arc(monster.x+7,monster.y-4,3,0,7);ctx.fill()}
+ctx.fillStyle='#f4ffff';ctx.beginPath();ctx.arc(player.x,player.y,player.r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#47eee0';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#09242b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(player.x,player.y);ctx.lineTo(player.x+Math.cos(player.angle)*22,player.y+Math.sin(player.angle)*22);ctx.stroke();
+ctx.restore();
+}
+function update(dt){let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);let len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;let sp=player.speed*(keys.shift?1.55:1);player.x=clamp(player.x+dx*sp*dt,25,world.width-25);player.y=clamp(player.y+dy*sp*dt,25,world.height-25);player.angle=Math.atan2(mouse.y-h/2,mouse.x-w/2);
+if(mode==='hunt'){let a=Math.atan2(player.y-monster.y,player.x-monster.x);monster.x+=Math.cos(a)*105*dt;monster.y+=Math.sin(a)*105*dt;if(Math.hypot(player.x-monster.x,player.y-monster.y)<player.r+monster.r){say('The monster got you. Keep moving!');player.x=900;player.y=600;monster.x=350;monster.y=350;score=Math.max(0,score-1)}}
+for(const it of items){if(!it.got&&Math.hypot(player.x-it.x,player.y-it.y)<player.r+it.r+4){it.got=true;score++;if(mode==='dont')say('Nice dodge. Keep away from the water!');else say(mode==='mines'?'Crystal collected!':'Item collected!')}}
+elapsed+=dt;stats.textContent=mode==='hunt'?'Items: '+score+' · Stay alive':'Collected: '+score+' · '+Math.floor(elapsed)+'s';
+if(mode==='dont'){for(let i=0;i<8;i++){let x=80+i*220,y=500+(i%3)*65;if(Math.hypot(player.x-x,player.y-y)<48){say('SPLASH! Avoid the blue puddles');player.x=900;player.y=600;score=Math.max(0,score-1)}}}
+}
+function loop(t){let dt=Math.min((t-last)/1000||0,.04);last=t;update(dt);draw();if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toastEl.style.opacity=0}requestAnimationFrame(loop)}
+say('Welcome to the abandoned waterpark.');requestAnimationFrame(loop);
+})();
+</script></body></html>
