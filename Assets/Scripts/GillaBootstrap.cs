@@ -7,28 +7,31 @@ public static class GillaBootstrap
     {
         if (Object.FindFirstObjectByType<WaterparkWorldBuilder>() != null) return;
 
-        var world = new GameObject("GILLA Abandoned Waterpark");
+        GameObject world = new GameObject("GILLA Abandoned Waterpark");
         world.AddComponent<WaterparkWorldBuilder>();
 
-        var systems = new GameObject("GILLA Game Systems");
+        GameObject systems = new GameObject("GILLA Game Systems");
         systems.AddComponent<GameModeManager>();
+        systems.AddComponent<ModeBootstrap>();
         systems.AddComponent<NetworkSessionController>();
 
         if (Camera.main == null)
         {
-            var cameraObject = new GameObject("Main Camera");
+            GameObject cameraObject = new GameObject("Main Camera");
             cameraObject.tag = "MainCamera";
-            cameraObject.transform.position = new Vector3(0, 2, -12);
-            cameraObject.transform.rotation = Quaternion.Euler(8, 0, 0);
+            cameraObject.transform.position = new Vector3(0f, 2f, -12f);
+            cameraObject.transform.rotation = Quaternion.Euler(8f, 0f, 0f);
             cameraObject.AddComponent<Camera>();
             cameraObject.AddComponent<AudioListener>();
         }
 
         if (Object.FindFirstObjectByType<Light>() == null)
         {
-            var sun = new GameObject("Waterpark Sun");
-            sun.transform.rotation = Quaternion.Euler(50, -30, 0);
-            sun.AddComponent<Light>().type = LightType.Directional;
+            GameObject sun = new GameObject("Waterpark Sun");
+            sun.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            Light light = sun.AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.intensity = 1.1f;
         }
     }
 }
