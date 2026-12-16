@@ -1,74 +1,55 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GILLA V2 — The Lost Waterpark</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GILLA V2 — First Person</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#061013;color:#e9f7ef;font-family:'Barlow Condensed',Impact,sans-serif}
-#game{position:fixed;inset:0;width:100%;height:100%;display:block}
-.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,#020809a8 100%);z-index:2}
-.top{position:fixed;z-index:4;top:24px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-.logo{font-size:42px;font-weight:900;letter-spacing:5px;line-height:.8;text-shadow:0 3px 24px #40f4ca55}.logo span{color:#68e6b7}.sub{font:10px 'DM Mono',monospace;letter-spacing:3px;color:#a0b8a9;margin-top:10px}
-.status{border:1px solid #7cae9260;background:#081715c9;backdrop-filter:blur(12px);padding:12px 17px;min-width:175px;box-shadow:0 10px 40px #0008}.status small{display:block;font:9px 'DM Mono',monospace;letter-spacing:2px;color:#8ea99a}.status strong{font-size:19px;letter-spacing:1px}
-.bottom{position:fixed;z-index:4;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;align-items:end;gap:14px}
-.modes{display:flex;gap:8px;flex-wrap:wrap}
-button{font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#d9eee3;background:#0b1c1bdf;border:1px solid #7da58a66;padding:13px 19px;cursor:pointer;transition:.18s;backdrop-filter:blur(8px)}
-button:hover,button.active{color:#07120e;background:#7ce5b4;border-color:#baffd5;box-shadow:0 0 25px #55e7ad55;transform:translateY(-2px)}
-.help{font:10px 'DM Mono',monospace;line-height:1.8;color:#b1c6b8;text-align:right;text-shadow:0 2px 8px #000}
-#toast{position:fixed;z-index:5;top:105px;left:50%;transform:translateX(-50%);padding:11px 20px;background:#081a17e8;border:1px solid #70dba5;color:#caffdf;font:11px 'DM Mono',monospace;letter-spacing:1px;opacity:0;transition:opacity .25s;pointer-events:none}
-@media(max-width:650px){.top{top:15px;left:15px;right:15px}.logo{font-size:31px}.status{min-width:120px;padding:8px 10px}.bottom{left:12px;right:12px;bottom:12px;display:block}.modes{gap:5px}.modes button{padding:9px 11px;font-size:12px}.help{display:none}}
-</style></head>
-<body>
-<canvas id="game"></canvas><div class="vignette"></div>
-<div class="top"><div><div class="logo">GI<span>LLA</span> V2</div><div class="sub">THE LOST WATERPARK // 1998</div></div><div class="status"><small id="modeLabel">CURRENT MODE</small><strong id="modeName">SANDBOX</strong><small id="stats">EXPLORE THE GROUNDS</small></div></div>
-<div id="toast"></div>
-<div class="bottom"><div class="modes"><button data-mode="sandbox" class="active">Sandbox</button><button data-mode="dont">Don't Splash</button><button data-mode="hunt">Monster Hunt</button><button data-mode="mines">Deep Mines</button></div><div class="help">W A S D &nbsp; MOVE<br>SHIFT &nbsp; SPRINT<br>MOUSE &nbsp; LOOK / AIM</div></div>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07110f;color:#eafff1;font-family:'Barlow Condensed',sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;z-index:3;top:20px;left:25px;right:25px;display:flex;justify-content:space-between;pointer-events:none}.logo{font-size:38px;font-weight:900;letter-spacing:5px;text-shadow:0 3px 20px #000}.logo span{color:#68e6b7}.sub,.status small{font:10px 'DM Mono',monospace;letter-spacing:2px;color:#a8c4b2;margin-top:7px}.status{background:#071714c9;border:1px solid #8bc4a466;padding:10px 16px;min-width:165px;backdrop-filter:blur(8px)}.status strong{font-size:20px;letter-spacing:1px}.bottom{position:fixed;z-index:3;bottom:20px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:end}.modes{display:flex;gap:7px;flex-wrap:wrap}button{font:700 14px 'Barlow Condensed';letter-spacing:1px;text-transform:uppercase;color:#e2f5e9;background:#071a17df;border:1px solid #80ad8a80;padding:11px 16px;cursor:pointer}button.active,button:hover{background:#78e4b3;color:#07140f;border-color:#c3ffdb}.help{font:10px 'DM Mono';line-height:1.8;text-align:right;color:#d0e2d3;text-shadow:0 2px 8px #000}#toast{position:fixed;z-index:4;top:105px;left:50%;transform:translateX(-50%);padding:10px 18px;background:#071a17e8;border:1px solid #70dba5;color:#caffdf;font:10px 'DM Mono';letter-spacing:1px;opacity:0;transition:opacity .2s;pointer-events:none}.cross{position:fixed;z-index:2;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);opacity:.65;pointer-events:none}.cross:before,.cross:after{content:'';position:absolute;background:#d7ffe8;box-shadow:0 0 5px #000}.cross:before{width:2px;height:18px;left:8px}.cross:after{height:2px;width:18px;top:8px}.hint{position:fixed;z-index:3;right:25px;top:90px;font:9px 'DM Mono';color:#c5d9ca;text-align:right;text-shadow:0 2px 6px #000}
+@media(max-width:650px){.top{top:12px;left:12px;right:12px}.logo{font-size:29px}.status{min-width:115px;padding:7px}.bottom{left:10px;right:10px;bottom:10px}.modes{gap:4px}button{padding:8px 10px;font-size:11px}.help,.hint{display:none}}
+</style></head><body>
+<canvas id="game"></canvas><div class="cross"></div>
+<div class="top"><div><div class="logo">GI<span>LLA</span> V2</div><div class="sub">FIRST PERSON // THE LOST WATERPARK</div></div><div class="status"><small>CURRENT MODE</small><br><strong id="modeName">SANDBOX</strong><br><small id="stats">EXPLORE THE GROUNDS</small></div></div>
+<div class="hint">YOU ARE THE MONKEY<br>CLICK TO GRAB MOUSE<br>SPACE TO HOP</div><div id="toast"></div>
+<div class="bottom"><div class="modes"><button data-mode="sandbox" class="active">Sandbox</button><button data-mode="dont">Don't Splash</button><button data-mode="hunt">Monster Hunt</button><button data-mode="mines">Deep Mines</button></div><div class="help">W A S D MOVE &nbsp; SHIFT SPRINT<br>MOUSE LOOK &nbsp; SPACE HOP<br>CLICK / TAP TO LOCK VIEW</div></div>
 <script>
-(()=>{
-const c=document.getElementById('game'),g=c.getContext('2d'),modeName=document.getElementById('modeName'),stats=document.getElementById('stats'),toast=document.getElementById('toast');
-let W=0,H=0,dpr=1,keys={},mouse={x:0,y:0},mode='sandbox',last=0,toastTime=0,score=0,time=0;
-const world={w:2200,h:1500},p={x:1100,y:760,r:15,speed:245,a:0};
-let monster={x:470,y:420},items=[];
-const pools=[
-{x:170,y:170,w:500,h:260,label:'THE DEEP END',type:0},{x:820,y:120,w:540,h:300,label:'WAVE POOL',type:1},{x:1530,y:210,w:440,h:250,label:'SLIDE LANDING',type:0},
-{x:180,y:920,w:500,h:300,label:'KIDDIE COVE',type:1},{x:870,y:960,w:510,h:260,label:'LAZY RIVER',type:0},{x:1570,y:930,w:430,h:310,label:'FILTER TUNNELS',type:2}
-];
+(()=>{const c=document.getElementById('game'),g=c.getContext('2d'),toast=document.getElementById('toast'),modeName=document.getElementById('modeName'),stats=document.getElementById('stats');
+let W,H,dpr=1,keys={},mode='sandbox',last=0,time=0,score=0,toastT=0,yaw=0,pitch=0,bob=0,hop=0,mouseDown=false;
+const mapW=24,mapH=18,grid=Array.from({length:mapH},(_,y)=>Array.from({length:mapW},(_,x)=>(x===0||y===0||x===mapW-1||y===mapH-1)?1:0));
+function block(x,y,v=1){if(grid[y]&&grid[y][x]!==undefined)grid[y][x]=v}
+for(let x=3;x<8;x++)block(x,4);for(let y=4;y<9;y++)block(7,y);for(let x=13;x<19;x++)block(x,5);for(let x=3;x<8;x++)block(x,12);for(let y=10;y<14;y++)block(16,y);
+const water=[{x:2,y:2,w:5,h:2},{x:10,y:2,w:6,h:2},{x:19,y:3,w:3,h:4},{x:9,y:10,w:5,h:3},{x:19,y:12,w:3,h:3}];
+const pickups=Array.from({length:22},(_,i)=>({x:2.5+(i*7%19),y:2.5+(i*11%13),got:false}));
+let player={x:11.5,y:8.5,dir:0},monster={x:4.5,y:4.5};
 function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
-function msg(t){toast.textContent=t;toast.style.opacity=1;toastTime=2.5}
-function seed(){items=[];for(let i=0;i<25;i++)items.push({x:90+Math.random()*2020,y:90+Math.random()*1320,r:7,got:false})}seed();
-function modeSet(m){mode=m;score=0;time=0;seed();monster={x:470,y:420};document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));modeName.textContent=({sandbox:'SANDBOX',dont:"DON'T SPLASH",hunt:'MONSTER HUNT',mines:'DEEP MINES'})[m];msg(({sandbox:'FREE ROAM // THE PARK IS yours',dont:'WARNING // WATER IS NOT SAFE',hunt:'MOTION DETECTED // RUN',mines:'ACCESSING SERVICE TUNNELS'})[m])}
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>modeSet(b.dataset.mode));
+function msg(s){toast.textContent=s;toast.style.opacity=1;toastT=2.4}
+function setMode(m){mode=m;score=0;pickups.forEach(p=>p.got=false);monster={x:4.5,y:4.5};modeName.textContent=({sandbox:'SANDBOX',dont:"DON'T SPLASH",hunt:'MONSTER HUNT',mines:'DEEP MINES'})[m];document.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));msg(({sandbox:'FREE ROAM // FIND YOUR WAY',dont:'STAY OUT OF THE WATER',hunt:'SOMETHING IS HUNTING YOU',mines:'COLLECT THE GLOWING CRYSTALS'})[m])}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-c.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});c.addEventListener('touchstart',e=>{mouse.x=e.touches[0].clientX;mouse.y=e.touches[0].clientY},{passive:true});c.addEventListener('touchmove',e=>{mouse.x=e.touches[0].clientX;mouse.y=e.touches[0].clientY},{passive:true});
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function rr(x,y,w,h,r,fill,stroke){g.fillStyle=fill;g.beginPath();g.roundRect(x,y,w,h,r);g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=5;g.stroke()}}
-function text(t,x,y,size,color){g.font='800 '+size+'px Barlow Condensed, sans-serif';g.fillStyle=color;g.fillText(t,x,y)}
-function drawPool(o){rr(o.x+12,o.y+15,o.w,o.h,24,'#071312');rr(o.x,o.y,o.w,o.h,24,'#344e43','#8b9c76');rr(o.x+12,o.y+12,o.w-24,o.h-24,18,o.type===2?'#142e2b':'#12616a','#a4b99a');g.save();g.beginPath();g.roundRect(o.x+12,o.y+12,o.w-24,o.h-24,18);g.clip();for(let k=0;k<9;k++){g.strokeStyle=k%2?'#5eb7a0':'#9dd6b4';g.globalAlpha=.13;g.lineWidth=3;g.beginPath();g.moveTo(o.x+20,o.y+35+k*28);g.bezierCurveTo(o.x+o.w*.3,o.y-20+k*45,o.x+o.w*.65,o.y+o.h+30-k*30,o.x+o.w-20,o.y+40+k*22);g.stroke()}g.globalAlpha=1;g.restore();text(o.label,o.x+25,o.y+38,19,'#d8e8c9');g.fillStyle='#c4c9a2';for(let i=0;i<5;i++){g.fillRect(o.x+25+i*22,o.y+o.h-15,12,5)}}
-function draw(){const cx=clamp(p.x-W/2,0,world.w-W),cy=clamp(p.y-H/2,0,world.h-H);g.clearRect(0,0,W,H);g.save();g.translate(-cx,-cy);
-g.fillStyle='#243a30';g.fillRect(0,0,world.w,world.h);
-// cracked concrete tile grid
-for(let x=0;x<world.w;x+=100)for(let y=0;y<world.h;y+=100){g.fillStyle=((x/100+y/100)%2?'#2b4035':'#304638');g.fillRect(x+2,y+2,96,96);g.strokeStyle='#405244';g.lineWidth=1;g.strokeRect(x+8,y+8,84,84)}
-// perimeter and paths
-g.strokeStyle='#75816a';g.lineWidth=34;g.setLineDash([18,12]);g.strokeRect(55,55,world.w-110,world.h-110);g.setLineDash([]);
-g.fillStyle='#68725b';g.fillRect(700,450,800,70);g.fillRect(700,450,70,450);g.fillRect(1430,450,70,450);g.fillRect(700,830,800,70);
-pools.forEach(drawPool);
-// buildings
-const buildings=[{x:1700,y:560,w:390,h:240,n:'SLIDE TOWER'},{x:170,y:570,w:390,h:230,n:'LOCKER ROOMS'},{x:870,y:570,w:440,h:220,n:'SNACK SHACK'}];
-buildings.forEach(b=>{rr(b.x+12,b.y+14,b.w,b.h,8,'#101a17');rr(b.x,b.y,b.w,b.h,8,'#6b6850','#aaa27a');g.fillStyle='#353f35';g.fillRect(b.x+18,b.y+18,b.w-36,55);for(let i=0;i<4;i++){g.fillStyle='#b3b08a';g.fillRect(b.x+25+i*75,b.y+95,45,55)}text(b.n,b.x+20,b.y+45,20,'#e5e2bb')});
-// scattered debris, lamps and weeds
-for(let i=0;i<65;i++){let x=(i*317)%world.w,y=(i*197)%world.h;g.save();g.translate(x,y);g.rotate(i*.7);g.fillStyle=i%3?'#18251c':'#65704b';g.fillRect(-7,-3,14,6);g.restore()}
-for(let i=0;i<18;i++){let x=100+(i*113)%2000,y=100+(i*239)%1300;g.fillStyle='#b4c78c';g.shadowColor='#b4c78c';g.shadowBlur=16;g.beginPath();g.arc(x,y,3,0,7);g.fill();g.shadowBlur=0}
-items.forEach(it=>{if(it.got)return;g.fillStyle=mode==='mines'?'#baff62':'#f6d77c';g.shadowColor=g.fillStyle;g.shadowBlur=22;g.beginPath();g.arc(it.x,it.y,it.r+Math.sin(time*4+it.x)*2,0,7);g.fill();g.shadowBlur=0});
-if(mode==='hunt'){g.shadowColor='#a7ef61';g.shadowBlur=25;g.fillStyle='#9bd34b';g.beginPath();g.arc(monster.x,monster.y,26,0,7);g.fill();g.shadowBlur=0;g.fillStyle='#172019';g.beginPath();g.arc(monster.x-8,monster.y-5,4,0,7);g.arc(monster.x+8,monster.y-5,4,0,7);g.fill()}
-g.shadowColor='#4af2bd';g.shadowBlur=24;g.fillStyle='#e4fff2';g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill();g.shadowBlur=0;g.strokeStyle='#58e5b2';g.lineWidth=4;g.stroke();g.strokeStyle='#193a2c';g.lineWidth=4;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+Math.cos(p.a)*25,p.y+Math.sin(p.a)*25);g.stroke();
-g.restore();
-// minimap
-const mw=145,mh=98,mx=W-170,my=H-135;g.fillStyle='#07110fd9';g.fillRect(mx,my,mw,mh);g.strokeStyle='#91b79a';g.strokeRect(mx,my,mw,mh);g.fillStyle='#34766c';pools.forEach(o=>g.fillRect(mx+o.x/world.w*mw,my+o.y/world.h*mh,o.w/world.w*mw,o.h/world.h*mh));g.fillStyle='#d5ffe7';g.beginPath();g.arc(mx+p.x/world.w*mw,my+p.y/world.h*mh,3,0,7);g.fill();g.font='9px DM Mono';g.fillStyle='#b9cbbb';g.fillText('PARK MAP',mx+5,my-6)}
-function update(dt){let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;let sp=p.speed*(keys.shift?1.55:1);p.x=clamp(p.x+dx*sp*dt,25,world.w-25);p.y=clamp(p.y+dy*sp*dt,25,world.h-25);p.a=Math.atan2(mouse.y-H/2,mouse.x-W/2);time+=dt;
-if(mode==='hunt'){let a=Math.atan2(p.y-monster.y,p.x-monster.x);monster.x+=Math.cos(a)*115*dt;monster.y+=Math.sin(a)*115*dt;if(Math.hypot(p.x-monster.x,p.y-monster.y)<40){msg('YOU GOT CAUGHT // KEEP MOVING');p.x=1100;p.y=760;monster.x=470;monster.y=420;score=Math.max(0,score-1)}}
-items.forEach(it=>{if(!it.got&&Math.hypot(p.x-it.x,p.y-it.y)<25){it.got=true;score++;msg(mode==='mines'?'CRYSTAL SECURED': 'ITEM COLLECTED')}});stats.textContent='FINDS '+score+'  //  '+Math.floor(time)+' SEC';}
-function loop(t){let dt=Math.min((t-last)/1000||0,.04);last=t;update(dt);draw();if(toastTime>0){toastTime-=dt;if(toastTime<=0)toast.style.opacity=0}requestAnimationFrame(loop)}
-msg('WELCOME BACK // THE PARK HAS BEEN CLOSED FOR YEARS');requestAnimationFrame(loop);
-})();
-</script></body></html>
+c.addEventListener('click',()=>{if(c.requestPointerLock)c.requestPointerLock()});
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===c){yaw+=e.movementX*.0028;pitch=Math.max(-.3,Math.min(.3,pitch+e.movementY*.0018))}});
+c.addEventListener('touchstart',e=>{if(e.touches.length){mouseDown=true; c.dataset.tx=e.touches[0].clientX;c.dataset.ty=e.touches[0].clientY}},{passive:true});
+c.addEventListener('touchmove',e=>{if(mouseDown&&e.touches.length){let t=e.touches[0],dx=t.clientX-Number(c.dataset.tx),dy=t.clientY-Number(c.dataset.ty);yaw+=dx*.006;pitch=Math.max(-.25,Math.min(.25,pitch+dy*.002));c.dataset.tx=t.clientX;c.dataset.ty=t.clientY}},{passive:true});c.addEventListener('touchend',()=>mouseDown=false);
+const isWater=(x,y)=>water.some(a=>x>=a.x&&x<a.x+a.w&&y>=a.y&&y<a.y+a.h);
+function wall(x,y){let ix=Math.floor(x),iy=Math.floor(y);return !grid[iy]||grid[iy][ix]!==0}
+function move(dx,dy){if(!wall(player.x+dx,player.y))player.x+=dx;if(!wall(player.x,player.y+dy))player.y+=dy}
+function draw(){let horizon=H*.48+pitch*H;let sky=g.createLinearGradient(0,0,0,horizon);sky.addColorStop(0,'#071311');sky.addColorStop(1,'#344d43');g.fillStyle=sky;g.fillRect(0,0,W,horizon);
+let floor=g.createLinearGradient(0,horizon,0,H);floor.addColorStop(0,'#53624a');floor.addColorStop(1,mode==='mines'?'#101d19':'#1a3027');g.fillStyle=floor;g.fillRect(0,horizon,W,H-horizon);
+for(let y=horizon+2;y<H;y+=Math.max(3,(y-horizon)*.035)){g.strokeStyle='rgba(190,204,158,.10)';g.lineWidth=1;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+const fov=Math.PI/2.8,depth=new Array(Math.ceil(W/2));
+for(let sx=0;sx<W;sx+=2){let angle=yaw+(sx/W-.5)*fov,rx=Math.cos(angle),ry=Math.sin(angle),dist=0,hit=0,side=0;while(dist<22&&!hit){dist+=.035;let tx=player.x+rx*dist,ty=player.y+ry*dist;if(wall(tx,ty)){hit=1;side=(Math.floor(tx)!==Math.floor(tx-rx*.035))?0:1}}
+let corrected=dist*Math.cos(angle-yaw),height=Math.min(H*1.8,H*.92/(corrected+.12)),top=horizon-height/2;let shade=Math.max(.18,1-corrected/17)*(side?.75:1);let wallX=player.x+rx*dist,wallY=player.y+ry*dist;let stripe=(Math.floor((side?wallY:wallX)*5)%5===0)?.78:1;let col=mode==='mines'?[63,91,70]:[94,105,78];let glow=mode==='mines'?20:0;g.fillStyle='rgb('+Math.floor((col[0]+glow)*shade*stripe)+','+Math.floor((col[1]+glow)*shade*stripe)+','+Math.floor((col[2]+glow)*shade*stripe)+')';g.fillRect(sx,top,2,height);if(corrected<depth.length*0+20){depth[Math.floor(sx/2)]=corrected}}
+water.forEach(a=>{let cx=a.x+a.w/2,cy=a.y+a.h/2,dx=cx-player.x,dy=cy-player.y,dist=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)-yaw;while(ang>Math.PI)ang-=Math.PI*2;while(ang< -Math.PI)ang+=Math.PI*2;if(Math.abs(ang)<fov/2&&dist<16){let sx=W/2+Math.tan(ang)/(Math.tan(fov/2))*W/2,ww=Math.min(W*.8,a.w/dist*W*.22),hh=Math.min(H*.55,a.h/dist*H*.25),yy=horizon+H*.18/dist;g.fillStyle=mode==='mines'?'#163e39':'#126675';g.globalAlpha=.9;g.fillRect(sx-ww/2,yy-hh/2,ww,hh);g.strokeStyle='#7ad6bd';g.globalAlpha=.35;for(let k=0;k<4;k++){g.beginPath();g.moveTo(sx-ww*.35,yy-hh*.3+k*hh*.2);g.lineTo(sx+ww*.35,yy-hh*.3+k*hh*.2);g.stroke()}g.globalAlpha=1}});
+function sprite(x,y,color,size){let dx=x-player.x,dy=y-player.y,dist=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)-yaw;while(ang>Math.PI)ang-=Math.PI*2;while(ang< -Math.PI)ang+=Math.PI*2;if(Math.abs(ang)>fov*.62||dist<.25)return;let sx=W/2+Math.tan(ang)/Math.tan(fov/2)*W/2,sz=Math.min(H*.65,H*size/dist),sy=horizon+H*.16/dist;g.fillStyle=color;g.shadowColor=color;g.shadowBlur=18;g.beginPath();g.ellipse(sx,sy-sz*.45,sz*.22,sz*.32,0,0,Math.PI*2);g.fill();g.shadowBlur=0;g.fillStyle='#101b14';g.beginPath();g.arc(sx-sz*.07,sy-sz*.5,sz*.035,0,7);g.arc(sx+sz*.07,sy-sz*.5,sz*.035,0,7);g.fill()}
+pickups.forEach(p=>{if(!p.got)sprite(p.x,p.y,mode==='mines'?'#baff62':'#f7d67d',.28)});if(mode==='hunt')sprite(monster.x,monster.y,'#a8ef4f',.8);
+// monkey arms in foreground, with long brown forearms and dark palms/fingers
+let swing=Math.sin(time*9)*Math.min(1,bob*.15+.25),armY=H*.88+Math.abs(swing)*12;
+function arm(side){g.save();g.translate(side==='left'?W*.19:W*.81,armY);g.rotate((side==='left'?-1:1)*(.22+swing*.18));let grad=g.createLinearGradient(0,0,0,H*.2);grad.addColorStop(0,'#8b5938');grad.addColorStop(1,'#43291f');g.fillStyle=grad;g.beginPath();g.moveTo(-W*.055,H*.16);g.quadraticCurveTo(-W*.09,H*.02,-W*.045,-H*.02);g.quadraticCurveTo(0,-H*.055,W*.045,-H*.01);g.quadraticCurveTo(W*.09,H*.04,W*.055,H*.16);g.closePath();g.fill();g.fillStyle='#4a2d22';g.beginPath();g.ellipse(0,-H*.015,W*.064,H*.055,0,0,7);g.fill();for(let i=0;i<4;i++){let fx=(i-1.5)*W*.026;g.strokeStyle='#3c251d';g.lineWidth=Math.max(5,W*.012);g.lineCap='round';g.beginPath();g.moveTo(fx,-H*.025);g.quadraticCurveTo(fx*1.2,-H*.10,fx*.9,-H*.12);g.stroke()}g.restore()}
+arm('left');arm('right');
+let vign=g.createRadialGradient(W/2,H/2,H*.2,W/2,H/2,H*.85);vign.addColorStop(0,'transparent');vign.addColorStop(1,'#0009');g.fillStyle=vign;g.fillRect(0,0,W,H);
+g.fillStyle='#e6f6e7';g.font='10px DM Mono';g.fillText('FINDS '+score, W-110,H-35);
+}
+function update(dt){let forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),strafe=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),speed=keys.shift?3.8:2.45;let dx=(Math.cos(yaw)*forward+Math.cos(yaw+Math.PI/2)*strafe)*speed*dt,dy=(Math.sin(yaw)*forward+Math.sin(yaw+Math.PI/2)*strafe)*speed*dt;move(dx,dy);let moving=Math.abs(forward)+Math.abs(strafe)>0;bob=moving?bob+dt*10:Math.max(0,bob-dt*5);if(keys[' ']&&hop<=0)hop=.23;if(hop>0)hop=Math.max(0,hop-dt);time+=dt;
+if(mode==='hunt'){let a=Math.atan2(player.y-monster.y,player.x-monster.x);monster.x+=Math.cos(a)*1.05*dt;monster.y+=Math.sin(a)*1.05*dt;if(Math.hypot(player.x-monster.x,player.y-monster.y)<.55){msg('THE MONKEY GOT CAUGHT');player.x=11.5;player.y=8.5;monster={x:4.5,y:4.5}}}
+pickups.forEach(p=>{if(!p.got&&Math.hypot(player.x-p.x,player.y-p.y)<.55){p.got=true;score++;msg('YOU FOUND SOMETHING')}});if(mode==='dont'&&isWater(player.x,player.y))msg('GET OUT OF THE WATER');stats.textContent='FINDS '+score+' // '+Math.floor(time)+' SEC';}
+function loop(t){let dt=Math.min((t-last)/1000||0,.04);last=t;update(dt);draw();if(toastT>0){toastT-=dt;if(toastT<=0)toast.style.opacity=0}requestAnimationFrame(loop)}
+msg('YOU ARE A MONKEY // EXPLORE THE ABANDONED PARK');requestAnimationFrame(loop);
+})();</script></body></html>
