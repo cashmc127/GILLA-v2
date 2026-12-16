@@ -76,7 +76,7 @@ public class ModeObjectiveController : MonoBehaviour
 
         for (int i = 0; i < crystalsRequired; i++)
         {
-            GameObject crystal = GameObject.CreatePrimitive(PrimitiveType.Octahedron);
+            GameObject crystal = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             crystal.name = "Deep Mines Crystal " + (i + 1);
             crystal.transform.position = positions[i % positions.Length];
             crystal.transform.localScale = Vector3.one * 0.65f;
